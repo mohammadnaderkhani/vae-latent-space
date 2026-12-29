@@ -1,16 +1,16 @@
 # VAE Latent Space Analysis on MNIST
 
-A PyTorch implementation of a **Variational Autoencoder (VAE)** trained on the MNIST handwritten digit dataset. This project explores latent space representation, generative sampling, reconstruction, and mathematical properties of learned representations.
+A PyTorch implementation of a **Variational Autoencoder (VAE)** trained on the MNIST handwritten digit dataset. This project explores latent space representation, image reconstruction, generative sampling, and mathematical analysis of learned representations.
 
 ## Overview
 
-Variational Autoencoders are generative deep learning models that learn a probabilistic representation of input data in a lower-dimensional latent space.
+Variational Autoencoders are generative deep learning models that learn probabilistic representations of input data in a lower-dimensional latent space.
 
 In this project, a VAE with a **2-dimensional latent space** is trained on MNIST to investigate how handwritten digits are encoded, reconstructed, and generated.
 
-The project includes:
+### Key Features
 
-- VAE architecture implementation using PyTorch.
+- VAE architecture implemented using PyTorch.
 - Training and evaluation on MNIST.
 - Image reconstruction and loss visualization.
 - 2D latent space visualization.
@@ -47,29 +47,29 @@ The model consists of three main components:
 
 The encoder estimates the parameters of the latent distribution:
 
-\[
+$$
 q_\phi(z|x)=\mathcal{N}(\mu,\operatorname{diag}(\sigma^2))
-\]
+$$
 
-The reparameterization trick is used to enable backpropagation:
+The reparameterization trick enables backpropagation through the sampling operation:
 
-\[
+$$
 z=\mu+\sigma\odot\epsilon
-\]
+$$
 
 where:
 
-\[
+$$
 \epsilon\sim\mathcal{N}(0,I)
-\]
+$$
 
 The VAE objective combines reconstruction loss and KL divergence:
 
-\[
-\mathcal{L}=
-\mathcal{L}_{BCE}+
+$$
+\mathcal{L} =
+\mathcal{L}_{BCE} +
 D_{KL}(q_\phi(z|x)\|p(z))
-\]
+$$
 
 This objective encourages the model to reconstruct input images while organizing latent representations around a standard normal prior.
 
@@ -126,9 +126,9 @@ vae-latent-space/
 
 ### 1. Training Loss
 
-The training and evaluation loss curves are used to examine the model's learning behavior.
+Training and evaluation loss curves are used to examine the model's learning behavior.
 
-![Loss Curve](outputs/figures/loss_curve.png)
+![Training Loss Curve](outputs/figures/loss_curve.png)
 
 ### 2. Image Reconstruction
 
@@ -164,17 +164,19 @@ Random latent vectors sampled from a standard normal distribution are passed thr
 
 Interpolation is performed between selected latent representations of digits 4 and 9.
 
-![Interpolation](outputs/figures/interpolation_4_to_9.png)
+![Interpolation Results](outputs/figures/interpolation_4_to_9.png)
 
 ## Key Findings
 
 - The 2D latent space learns partially separated clusters for different digit classes.
 - Some classes, such as digits 0 and 1, show relatively distinguishable distributions.
 - Other classes exhibit considerable overlap.
-- The closest class means are digits 4 and 9, with an Euclidean distance of approximately **0.4228**.
+- The closest class means are digits 4 and 9, with a Euclidean distance of approximately **0.4228**.
 - Digits 5 and 8 are another close pair, with a distance of approximately **0.4389**.
 - The t-SNE visualization provides additional insight into local relationships between latent representations.
 - Random sampling demonstrates the generative capability of the trained decoder.
+
+These observations suggest that the learned latent space captures meaningful patterns, although the 2D representation does not fully separate all digit classes.
 
 ## Limitations
 
@@ -214,39 +216,39 @@ pip install -r requirements.txt
 
 ## Usage
 
-Run the project modules from the repository root.
+Run the following modules from the repository root.
 
-Train the VAE:
+### Train the VAE
 
 ```bash
 python -m src.train
 ```
 
-Generate training visualizations:
+### Generate Training Visualizations
 
 ```bash
 python -m src.visualize
 ```
 
-Analyze latent representations:
+### Analyze Latent Representations
 
 ```bash
 python -m src.latent_analysis
 ```
 
-Calculate class distances and Gaussian statistics:
+### Calculate Class Distances and Gaussian Statistics
 
 ```bash
 python -m src.latent_metrics
 ```
 
-Run t-SNE analysis:
+### Run t-SNE Analysis
 
 ```bash
 python -m src.tsne_analysis
 ```
 
-Generate samples and interpolation results:
+### Generate Samples and Interpolation Results
 
 ```bash
 python -m src.generate
@@ -262,7 +264,7 @@ Run the automated test suite:
 python -m pytest tests/ -v
 ```
 
-Current test results:
+### Current Test Results
 
 **10 tests passed**
 
@@ -272,6 +274,8 @@ Additional project checks:
 python -m compileall -q src tests main.py
 pip check
 ```
+
+All 10 automated tests passed, and both compilation and dependency checks completed successfully.
 
 ## Technologies
 
