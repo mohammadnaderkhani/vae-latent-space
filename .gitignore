@@ -1,0 +1,36 @@
+
+# Virtual environments
+vae-latent-space/
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset
+data/*
+!data/.gitkeep
+
+# Trained models
+models/*
+!models/.gitkeep
+
+# Generated outputs
+outputs/*
+!outputs/figures/
+outputs/figures/*
+!outputs/figures/*.png
+
+# Large intermediate data
+reports/*.npz
+
+# Environment variables
+.env
+.env.*
+!.env.example
